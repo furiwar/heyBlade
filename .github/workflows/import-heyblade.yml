@@ -1,0 +1,72 @@
+name: Import verified HeyBlade website
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-heyblade.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check out the site repository
+        uses: actions/checkout@v4
+      - name: Download site files and verify the original APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e index.html
+          python - <<'PY'
+          import hashlib, json, re, urllib.request
+          from pathlib import Path
+          old = 'https://heyblade-game.warmonyx32.chatgpt.site'
+          new = 'https://furiwar.github.io/heyBlade'
+          def take(rel):
+              with urllib.request.urlopen(old + '/' + rel, timeout=30) as r:
+                  return r.read()
+          def put(rel, data):
+              p = Path(rel)
+              p.parent.mkdir(parents=True, exist_ok=True)
+              p.write_bytes(data)
+          sha = 'e4efae2b63426101fb251e5710b9a56d6f49443ac530346d2401d5e76419ad7f'
+          raw = take('apk-info.json')
+          info = json.loads(raw)
+          assert info['sha256'] == sha and info['version'] == '0.1.1' and info['size'] == 209179231
+          assert len(info['parts']) == 17
+          h = hashlib.sha256()
+          size = 0
+          for i, part in enumerate(info['parts']):
+              rel = f'delivery/0.1.1/{i:02}.part'
+              assert part['url'] == '/' + rel
+              data = take(rel)
+              assert len(data) == part['size']
+              h.update(data)
+              size += len(data)
+              put(rel, data)
+              print(f'APK part {i+1}/17 verified by size', flush=True)
+          assert size == 209179231 and h.hexdigest() == sha
+          print('Complete APK matches the original SHA-256', flush=True)
+          put('apk-info.json', raw)
+          for rel in ['style.css', 'gallery.js', 'art/tower.webp', 'art/road.webp', 'art/map.webp', 'art/mark.svg', 'art/citadel.webp']:
+              put(rel, take(rel))
+          s = take('apk.js').decode()
+          assert "fetch('/apk-info.json'" in s and 'fetch(part.url)' in s
+          s = s.replace("fetch('/apk-info.json'", "fetch(new URL('apk-info.json',document.baseURI)").replace('fetch(part.url)', 'fetch(new URL(part.url.slice(1),document.baseURI))')
+          put('apk.js', s.encode())
+          page = take('index.html').decode().replace(old, new).replace('apk.js?v=011','apk.js?v=012')
+          page = re.sub(r'^\s*<meta name="yandex-verification"[^>]+>\s*$', '', page, flags=re.M)
+          assert 'yandex-verification' not in page
+          put('index.html', page.encode())
+          put('.nojekyll', b'')
+          put('sitemap.xml', ('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'+new+'/</loc></url></urlset>').encode())
+          PY
+      - name: Add website and game files to main
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- .nojekyll apk-info.json apk.js art delivery gallery.js index.html sitemap.xml style.css
+          git diff --cached --stat
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Import verified HeyBlade site and Android 0.1.1"
+          git push origin HEAD:main

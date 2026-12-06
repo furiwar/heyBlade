@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14131a">
+  <meta name="description" content="ХейБлейд — мобильная 2D RPG про Акселя, дороги Тереборы и Цитадель Элабора.">
+  <link rel="canonical" href="https://furiwar.github.io/heyBlade/">
+  <meta property="og:url" content="https://furiwar.github.io/heyBlade/">
+  <meta property="og:title" content="ХейБлейд — Дороги Зенона">
+  <meta property="og:image" content="https://furiwar.github.io/heyBlade/art/citadel.webp">
+  <title>ХейБлейд — Дороги Зенона</title>
+  <link rel="icon" href="art/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="gallery.js"></script>
+  <script defer src="apk.js?v=012"></script>
+
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="mast">
+    <div class="shell mast-inner">
+      <a class="brand" href="#" aria-label="ХейБлейд, главная"><img src="art/mark.svg" alt="" width="34" height="34"><span>ХЕЙБЛЕЙД</span></a>
+      <nav aria-label="Разделы сайта"><a href="#world">Мир</a><a href="#combat">Боевая система</a><a href="#android">Android</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-art"><img src="art/tower.webp" alt="" fetchpriority="high"></div>
+      <div class="shell hero-body">
+        <p class="eyebrow"><span></span> МОБИЛЬНАЯ 2D RPG</p>
+        <h1 id="title">Хей<span>Блейд</span></h1>
+        <p class="hero-line">Все дороги ведут<br>к Элаборе</p>
+        <p class="lead">Отправься с Акселем через лес Тереборы. Переживи засады, выкуй оружие и поднимись на вершину цитадели.</p>
+        <a class="button" href="#world">Открыть мир Зенона</a>
+      </div>
+      <div class="shell hero-foot"><span>Аркер Раж</span><span>Цитадель Элабора <b>·</b> концепт-арт</span></div>
+    </section>
+    <section class="section shell" id="world">
+      <div class="section-title"><p class="eyebrow"><span></span> МИР ЗЕНОН</p><h2>По ту сторону ворот</h2><p>Дороги Тереборы связывают деревни, подземелья и цитадель. Выбери цель на карте, а Аксель отправится туда. В дороге можно встретить разбойников.</p></div>
+      <div class="scene-switch" aria-label="Иллюстрации мира">
+        <div class="scene-controls" role="group" aria-label="Выбрать локацию">
+          <button type="button" data-scene="map" aria-pressed="true" aria-controls="scene-image scene-caption">Лес Тереборы</button>
+          <button type="button" data-scene="road" aria-pressed="false" aria-controls="scene-image scene-caption">Дороги Аркер Ража</button>
+          <button type="button" data-scene="citadel" aria-pressed="false" aria-controls="scene-image scene-caption">Цитадель Элабора</button>
+        </div>
+        <figure>
+          <img id="scene-image" src="art/map.webp" alt="Рисованная карта Тереборы с тропами, лесами и горными хребтами" width="1440" height="810" loading="lazy">
+          <figcaption id="scene-caption" aria-live="polite">Лес Тереборы. Фрагмент рисованной карты.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="section combat" id="combat">
+      <div class="shell combat-grid">
+        <div class="section-title"><p class="eyebrow"><span></span> БОИ И ЭКИПИРОВКА</p><h2>Готовься к бою.<br>Дальше решит Аксель.</h2><p>Ты выбираешь оружие, экипировку и способности. В пошаговом бою герой действует сам и применяет навык, когда набирает ярость.</p></div>
+        <div class="rules">
+          <div><h3>Двенадцать этажей Элабора</h3><p>У каждого этажа три этапа. Звезда загорается только после победы на всех трёх. Следующее прохождение сложнее.</p></div>
+          <div><h3>Кузня Седой Гривы</h3><p>Заполни карту подземелья печатями волка, чтобы открыть ковку метеоритного оружия.</p></div>
+          <div><h3>Один путь развития</h3><p>Башня, подземелье и дорожные стычки дают опыт в общую шкалу Акселя. Очки уровня можно вложить в здоровье, урон или уклонение.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="shell section" id="android">
+      <div class="android">
+        <p class="eyebrow"><span></span> ANDROID</p><h2>Игра в разработке</h2>
+        <p id="apk-status" aria-live="polite">«ХейБлейд» тестируется на Android. Сборка для скачивания пока недоступна.</p>
+        <button id="apk-link" class="button" type="button" hidden>Скачать APK</button>
+        <details id="apk-details" hidden><summary>Как проверить файл</summary><p>SHA-256: <code id="apk-digest"></code></p></details>
+        <details><summary>Чем версия сайта отличается от игры?</summary><p>Здесь можно познакомиться с миром и боевой системой. Сама игра запускается отдельным приложением на Android.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="shell bottom"><span>ХЕЙБЛЕЙД</span><span>Музыка меню: <a href="https://peritune.com/blog/2015/11/21/sakuya/">Sakuya · PeriTune</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></footer>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a65ebdb54d4c4833',t:'MTc5NjU5NjI4OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a65ebdb54d4c4833',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

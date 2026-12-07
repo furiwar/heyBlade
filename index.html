@@ -15,6 +15,16 @@
   <script defer src="gallery.js"></script>
   <script defer src="apk.js?v=012"></script>
 
+<style id="hb-analytics-style">
+.hb-analytics-wrap{max-width:1120px;width:calc(100% - 32px);margin:0 auto;padding:10px 0 14px}
+.hb-analytics-settings,.hb-analytics-panel button{cursor:pointer;font:inherit;color:#f5eee4;background:#26202e;border:1px solid #edbf8670;border-radius:4px;padding:8px 12px}
+.hb-analytics-settings{font-size:.875rem}
+.hb-analytics-panel{box-sizing:border-box;position:fixed;z-index:30;right:16px;bottom:16px;max-width:400px;width:calc(100% - 32px);padding:16px;border:1px solid #edbf8699;border-radius:6px;color:#f5eee4;background:#201b26;box-shadow:0 12px 40px #0008;font:14px/1.5 system-ui,sans-serif}
+.hb-analytics-panel[hidden],.hb-analytics-settings[hidden]{display:none}
+.hb-analytics-panel p{margin:5px 0 12px}.hb-analytics-panel a{color:#edbf86}
+.hb-analytics-actions{display:flex;flex-wrap:wrap;gap:8px}
+.hb-analytics-panel button{min-height:44px}.hb-analytics-panel button:first-child{color:#1d141a;background:#edbf86}
+</style>
 </head>
 <body>
   <a class="skip" href="#main">К содержанию</a>
@@ -71,5 +81,52 @@
     </section>
   </main>
   <footer class="shell bottom"><span>ХЕЙБЛЕЙД</span><span>Музыка меню: <a href="https://peritune.com/blog/2015/11/21/sakuya/">Sakuya · PeriTune</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></footer>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a65ebdb54d4c4833',t:'MTc5NjU5NjI4OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a65ebdb54d4c4833',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a65ebdb54d4c4833',t:'MTc5NjU5NjI4OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a65ebdb54d4c4833',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><div class="hb-analytics-wrap"><button type="button" class="hb-analytics-settings" id="hb-analytics-settings" aria-controls="hb-analytics-panel" aria-expanded="false" hidden>Настройки аналитики</button></div>
+<aside class="hb-analytics-panel" id="hb-analytics-panel" aria-label="Настройки аналитики" hidden>
+<strong>Статистика сайта</strong>
+<p>С твоего согласия Яндекс Метрика считает посещения и может использовать cookies. Запись действий отключена. Скачать игру можно и без аналитики. <a href="https://yandex.ru/legal/confidential/">Политика Яндекса</a>.</p>
+<div class="hb-analytics-actions"><button type="button" id="hb-analytics-yes">Разрешить аналитику</button><button type="button" id="hb-analytics-no">Не разрешать</button></div>
+</aside>
+<script id="hb-analytics-script">
+(function () {
+  'use strict';
+  var key = 'heyblade-analytics-consent-v1';
+  var panel = document.getElementById('hb-analytics-panel');
+  var settings = document.getElementById('hb-analytics-settings');
+  var yes = document.getElementById('hb-analytics-yes');
+  var no = document.getElementById('hb-analytics-no');
+  var started = false, remembered = null;
+  try { remembered = localStorage.getItem(key); } catch (e) {}
+  function setOpen(open) {
+    panel.hidden = !open;
+    settings.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  function save(value) {
+    try { localStorage.setItem(key, value); } catch (e) {}
+    setOpen(false);
+  }
+  function start() {
+    if (started) return;
+    started = true;
+    window.ym = window.ym || function () { (window.ym.a = window.ym.a || []).push(arguments); };
+    window.ym.l = Date.now();
+    window.ym(114917544, 'init', {webvisor:false,clickmap:false,trackLinks:false,ecommerce:false,accurateTrackBounce:false,disableYtm:true});
+    var tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://mc.yandex.ru/metrika/tag.js';
+    document.head.appendChild(tag);
+  }
+  settings.hidden = false;
+  settings.addEventListener('click', function () { setOpen(panel.hidden); if (!panel.hidden) yes.focus(); });
+  yes.addEventListener('click', function () { save('allow'); start(); settings.focus(); });
+  no.addEventListener('click', function () {
+    save('deny');
+    if (started) window.location.reload();
+    else settings.focus();
+  });
+  setOpen(remembered !== 'allow' && remembered !== 'deny');
+  if (remembered === 'allow') start();
+})();
+</script>
+</body>
 </html>

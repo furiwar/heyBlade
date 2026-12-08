@@ -15,14 +15,12 @@
   <script defer src="gallery.js"></script>
 
 <style id="hb-analytics-style">
-.hb-analytics-wrap{max-width:1120px;width:calc(100% - 32px);margin:0 auto;padding:10px 0 14px}
-.hb-analytics-settings,.hb-analytics-panel button{cursor:pointer;font:inherit;color:#f5eee4;background:#26202e;border:1px solid #edbf8670;border-radius:4px;padding:8px 12px}
-.hb-analytics-settings{font-size:.875rem}
-.hb-analytics-panel{box-sizing:border-box;position:fixed;z-index:30;right:16px;bottom:16px;max-width:400px;width:calc(100% - 32px);padding:16px;border:1px solid #edbf8699;border-radius:6px;color:#f5eee4;background:#201b26;box-shadow:0 12px 40px #0008;font:14px/1.5 system-ui,sans-serif}
-.hb-analytics-panel[hidden],.hb-analytics-settings[hidden]{display:none}
-.hb-analytics-panel p{margin:5px 0 12px}.hb-analytics-panel a{color:#edbf86}
-.hb-analytics-actions{display:flex;flex-wrap:wrap;gap:8px}
-.hb-analytics-panel button{min-height:44px}.hb-analytics-panel button:first-child{color:#1d141a;background:#edbf86}
+.hb-analytics-wrap,.hb-analytics-slot{max-width:1120px;width:calc(100% - 32px);margin:0 auto}.hb-analytics-wrap{padding:10px 0 14px}
+.hb-analytics-settings,.hb-analytics-panel button{cursor:pointer;font:inherit;color:#f5eee4;background:#30243a;border:1px solid #edbf86;border-radius:4px;padding:8px 12px;min-height:44px}.hb-analytics-panel button:hover,.hb-analytics-settings:hover{background:#46324e}
+.hb-analytics-panel{box-sizing:border-box;display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px 20px;margin:12px 0;padding:14px 18px;border:1px solid #edbf86;border-radius:6px;color:#f5eee4;background:#241d2a;font:14px/1.5 system-ui,sans-serif}.hb-analytics-panel strong{font-size:16px}
+.hb-analytics-panel[hidden],.hb-analytics-settings[hidden],.hb-feedback [hidden]{display:none}.hb-analytics-panel p{margin:4px 0 0}.hb-analytics-panel a,.hb-feedback a:not(.button){color:#edbf86;text-decoration:underline}.hb-analytics-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hb-feedback{border:1px solid #504039;background:#201b26;border-radius:8px;padding:clamp(16px,4vw,36px);max-width:760px;margin:0 auto;overflow-wrap:anywhere}.hb-feedback label{display:grid;gap:5px;margin:0 0 14px;font-weight:600}.hb-feedback input,.hb-feedback select,.hb-feedback textarea{box-sizing:border-box;display:block;width:100%;min-width:0;min-height:44px;border:1px solid #9a7a5e;border-radius:4px;background:#14131a;color:#f5eee4;padding:8px 12px;font:inherit}.hb-feedback textarea{min-height:110px;resize:vertical}.hb-feedback-actions{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center}.hb-feedback small{display:block;margin:10px 0 16px;color:#c5bdba}
+ @media(max-width:680px){.hb-analytics-panel{grid-template-columns:1fr;padding:12px}.hb-analytics-actions button{padding-inline:6px}.mast nav,.nav{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -30,10 +28,11 @@
   <header class="mast">
     <div class="shell mast-inner">
       <a class="brand" href="#" aria-label="ХейБлейд, главная"><img src="art/mark.svg" alt="" width="34" height="34"><span>ХЕЙБЛЕЙД</span></a>
-      <nav aria-label="Разделы сайта"><a href="#world">Мир</a><a href="#combat">Боевая система</a><a href="#android">Android</a></nav>
+      <nav aria-label="Разделы сайта"><a href="#world">Мир</a><a href="#combat">Боевая система</a><a href="#android">Android</a><a href="#feedback">Отзывы</a></nav>
     </div>
   </header>
   <main id="main">
+<div id="hb-analytics-head" class="hb-analytics-slot"></div>
     <section class="hero" aria-labelledby="title">
       <div class="hero-art"><img src="art/tower.webp" alt="" fetchpriority="high"></div>
       <div class="shell hero-body">
@@ -70,6 +69,7 @@
       </div>
     </section>
     <section class="shell section" id="android">
+<div id="hb-analytics-apk"></div>
       <div class="android">
         <p class="eyebrow"><span></span> ANDROID</p><h2>Игра в разработке</h2>
         <p id="apk-status">Тестовая версия 0.1.2 · Android · 201 МБ</p>
@@ -78,14 +78,24 @@
         <details><summary>Чем версия сайта отличается от игры?</summary><p>Здесь можно познакомиться с миром и боевой системой. Сама игра запускается отдельным приложением на Android.</p></details>
       </div>
     </section>
+<section class="shell section" id="feedback" aria-labelledby="feedback-title"><div class="hb-feedback">
+<p class="eyebrow"><span></span> ОБРАТНАЯ СВЯЗЬ</p><h2 id="feedback-title">Отзывы об игре</h2>
+<p>Что понравилось в тестовой версии? Если что-то сломалось, напиши, что ты делал и чего ожидал.</p>
+<form id="hb-feedback-form" aria-describedby="hb-feedback-note" hidden>
+<label>Тип сообщения<select name="kind"><option>Отзыв</option><option>Ошибка</option><option>Идея</option></select></label>
+<label>Заголовок<input name="title" maxlength="64" required></label>
+<label>Сообщение<textarea name="message" maxlength="420" required></textarea></label>
+<label>Модель телефона, Android и версия игры (необязательно)<input name="device" maxlength="72" placeholder="Например: Redmi Note 10 Pro, Android 13, 0.1.3"></label>
+<small id="hb-feedback-note">Текст будет передан в черновик на GitHub. Для публикации нужен аккаунт, а опубликованный отзыв смогут прочитать другие. Не добавляй личные данные.</small>
+<div class="hb-feedback-actions"><button class="button" type="submit">Открыть черновик на GitHub</button></div></form>
+<div class="hb-feedback-actions"><a href="https://github.com/furiwar/heyBlade/issues/new">Написать сразу на GitHub</a><a href="https://github.com/furiwar/heyBlade/issues">Читать отзывы</a></div>
+</div></section>
   </main>
   <footer class="shell bottom"><span>ХЕЙБЛЕЙД</span><span>Музыка меню: <a href="https://peritune.com/blog/2015/11/21/sakuya/">Sakuya · PeriTune</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></footer>
 <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a65ebdb54d4c4833',t:'MTc5NjU5NjI4OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a65ebdb54d4c4833',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><div class="hb-analytics-wrap"><button type="button" class="hb-analytics-settings" id="hb-analytics-settings" aria-controls="hb-analytics-panel" aria-expanded="false" hidden>Настройки аналитики</button></div>
-<aside class="hb-analytics-panel" id="hb-analytics-panel" aria-label="Настройки аналитики" hidden>
-<strong>Статистика сайта</strong>
-<p>С твоего согласия Яндекс Метрика считает посещения и может использовать cookies. Запись действий отключена. Скачать игру можно и без аналитики. <a href="https://yandex.ru/legal/confidential/">Политика Яндекса</a>.</p>
-<div class="hb-analytics-actions"><button type="button" id="hb-analytics-yes">Разрешить аналитику</button><button type="button" id="hb-analytics-no">Не разрешать</button></div>
-</aside>
+<aside class="hb-analytics-panel" id="hb-analytics-panel" aria-labelledby="hb-analytics-title" hidden>
+<div><strong id="hb-analytics-title">Статистика сайта</strong><p>Разрешить Яндекс Метрике считать посещения? Она может использовать cookies. Запись действий отключена. Скачать игру и оставить отзыв можно с любым выбором. <a href="https://yandex.ru/legal/confidential/">Политика Яндекса</a>.</p></div>
+<div class="hb-analytics-actions"><button type="button" id="hb-analytics-yes">Разрешить</button><button type="button" id="hb-analytics-no">Не разрешать</button></div></aside>
 <script id="hb-analytics-script">
 (function () {
   'use strict';
@@ -115,16 +125,37 @@
     tag.src = 'https://mc.yandex.ru/metrika/tag.js';
     document.head.appendChild(tag);
   }
+  var slot = document.getElementById(location.hash === "#android" ? "hb-analytics-apk" : "hb-analytics-head") || document.getElementById("hb-analytics-head");
+  if (slot) slot.appendChild(panel);
   settings.hidden = false;
-  settings.addEventListener('click', function () { setOpen(panel.hidden); if (!panel.hidden) yes.focus(); });
-  yes.addEventListener('click', function () { save('allow'); start(); settings.focus(); });
+  settings.addEventListener('click', function () { var open = panel.hidden; if (open) settings.parentNode.appendChild(panel); setOpen(open); if (open) panel.querySelector('button').focus(); });
+  yes.addEventListener('click', function () { save('allow'); start(); settings.focus({preventScroll:true}); });
   no.addEventListener('click', function () {
     save('deny');
     if (started) window.location.reload();
-    else settings.focus();
+    else settings.focus({preventScroll:true});
   });
   setOpen(remembered !== 'allow' && remembered !== 'deny');
   if (remembered === 'allow') start();
+})();
+</script>
+<script id="hb-feedback-script">
+(function(){
+ "use strict";
+ var form=document.getElementById("hb-feedback-form");
+ form.addEventListener("submit",function(event){
+  event.preventDefault();
+  var title=form.elements.namedItem("title"), message=form.elements.namedItem("message");
+  [title,message].forEach(function(f){f.setCustomValidity(f.value.trim() ? "" : "Заполни это поле.");});
+  if(!form.reportValidity())return;
+  var url=new URL("https://github.com/furiwar/heyBlade/issues/new");
+  url.searchParams.set("title","["+form.elements.namedItem("kind").value+"] "+title.value.trim());
+  var device=form.elements.namedItem("device").value.trim();
+  url.searchParams.set("body",message.value.trim()+(device ? "\n\nУстройство и версия: "+device : ""));
+  location.assign(url.href);
+ });
+ form.addEventListener("input",function(event){if(typeof event.target.setCustomValidity==="function")event.target.setCustomValidity("");});
+ form.hidden=false;
 })();
 </script>
 </body>

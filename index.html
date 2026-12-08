@@ -21,6 +21,8 @@
 .hb-analytics-panel[hidden],.hb-analytics-settings[hidden],.hb-feedback [hidden]{display:none}.hb-analytics-panel p{margin:4px 0 0}.hb-analytics-panel a,.hb-feedback a:not(.button){color:#edbf86;text-decoration:underline}.hb-analytics-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .hb-feedback{border:1px solid #504039;background:#201b26;border-radius:8px;padding:clamp(16px,4vw,36px);max-width:760px;margin:0 auto;overflow-wrap:anywhere}.hb-feedback label{display:grid;gap:5px;margin:0 0 14px;font-weight:600}.hb-feedback input,.hb-feedback select,.hb-feedback textarea{box-sizing:border-box;display:block;width:100%;min-width:0;min-height:44px;border:1px solid #9a7a5e;border-radius:4px;background:#14131a;color:#f5eee4;padding:8px 12px;font:inherit}.hb-feedback textarea{min-height:110px;resize:vertical}.hb-feedback-actions{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center}.hb-feedback small{display:block;margin:10px 0 16px;color:#c5bdba}
  @media(max-width:680px){.hb-analytics-panel{grid-template-columns:1fr;padding:12px}.hb-analytics-actions button{padding-inline:6px}.mast nav,.nav{flex-wrap:wrap}}
+.hb-review-trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.hb-reviews{margin-top:24px;padding-top:16px;border-top:1px solid #6e5543}.hb-reviews h3{margin:0 0 12px}.hb-review{padding:14px 0;border-bottom:1px solid #504039;overflow-wrap:anywhere}.hb-review h4{margin:4px 0;font-size:1.04rem}.hb-review p{margin:0;white-space:pre-wrap}.hb-review-meta{color:#d6b38d;font-size:.86rem}#hb-feedback-refresh{margin-top:14px}#hb-feedback-status:empty{display:none}
 </style>
 </head>
 <body>
@@ -80,15 +82,19 @@
     </section>
 <section class="shell section" id="feedback" aria-labelledby="feedback-title"><div class="hb-feedback">
 <p class="eyebrow"><span></span> ОБРАТНАЯ СВЯЗЬ</p><h2 id="feedback-title">Отзывы об игре</h2>
-<p>Что понравилось в тестовой версии? Если что-то сломалось, напиши, что ты делал и чего ожидал.</p>
+<p>Что понравилось в тестовой версии? Если нашёл ошибку, напиши, где она появилась и что ты делал перед этим.</p>
 <form id="hb-feedback-form" aria-describedby="hb-feedback-note" hidden>
-<label>Тип сообщения<select name="kind"><option>Отзыв</option><option>Ошибка</option><option>Идея</option></select></label>
-<label>Заголовок<input name="title" maxlength="64" required></label>
-<label>Сообщение<textarea name="message" maxlength="420" required></textarea></label>
-<label>Модель телефона, Android и версия игры (необязательно)<input name="device" maxlength="72" placeholder="Например: Redmi Note 10 Pro, Android 13, 0.1.3"></label>
-<small id="hb-feedback-note">Текст будет передан в черновик на GitHub. Для публикации нужен аккаунт, а опубликованный отзыв смогут прочитать другие. Не добавляй личные данные.</small>
-<div class="hb-feedback-actions"><button class="button" type="submit">Открыть черновик на GitHub</button></div></form>
-<div class="hb-feedback-actions"><a href="https://github.com/furiwar/heyBlade/issues/new">Написать сразу на GitHub</a><a href="https://github.com/furiwar/heyBlade/issues">Читать отзывы</a></div>
+<label>Тип сообщения<select name="kind"><option value="review">Отзыв</option><option value="bug">Ошибка</option><option value="idea">Идея</option></select></label>
+<label>Заголовок<input name="title" minlength="3" maxlength="70" required></label>
+<label>Сообщение<textarea name="message" minlength="10" maxlength="1000" required></textarea></label>
+<div class="hb-review-trap" aria-hidden="true"><label>Оставь это поле пустым<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<small id="hb-feedback-note">Регистрация не нужна. Отзыв появится ниже и будет виден всем. Не указывай имя, контакты и другие личные данные. Ссылки не принимаются.</small>
+<div class="hb-feedback-actions"><button class="button" type="submit">Отправить отзыв</button></div>
+</form>
+<noscript><p>Чтобы отправлять и читать отзывы, включи JavaScript.</p></noscript>
+<p id="hb-feedback-status" role="status" aria-live="polite"></p>
+<div class="hb-reviews"><h3>Что пишут игроки</h3><div id="hb-feedback-list"></div>
+<button type="button" class="hb-analytics-settings" id="hb-feedback-refresh" hidden>Обновить список</button></div>
 </div></section>
   </main>
   <footer class="shell bottom"><span>ХЕЙБЛЕЙД</span><span>Музыка меню: <a href="https://peritune.com/blog/2015/11/21/sakuya/">Sakuya · PeriTune</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></footer>
@@ -142,20 +148,38 @@
 <script id="hb-feedback-script">
 (function(){
  "use strict";
- var form=document.getElementById("hb-feedback-form");
- form.addEventListener("submit",function(event){
-  event.preventDefault();
-  var title=form.elements.namedItem("title"), message=form.elements.namedItem("message");
-  [title,message].forEach(function(f){f.setCustomValidity(f.value.trim() ? "" : "Заполни это поле.");});
-  if(!form.reportValidity())return;
-  var url=new URL("https://github.com/furiwar/heyBlade/issues/new");
-  url.searchParams.set("title","["+form.elements.namedItem("kind").value+"] "+title.value.trim());
-  var device=form.elements.namedItem("device").value.trim();
-  url.searchParams.set("body",message.value.trim()+(device ? "\n\nУстройство и версия: "+device : ""));
-  location.assign(url.href);
+ var endpoint="https://heyblade-reviews.warmonyx32.chatgpt.site/api/reviews", form=document.getElementById("hb-feedback-form"), list=document.getElementById("hb-feedback-list"), status=document.getElementById("hb-feedback-status"), refresh=document.getElementById("hb-feedback-refresh");
+ var labels={review:"Отзыв",bug:"Ошибка",idea:"Идея"}, submit=form.querySelector("[type=submit]"), seen=new Set(), requestNo=0;
+ var date=new Intl.DateTimeFormat("ru-RU",{year:"numeric",month:"long",day:"numeric"});
+ function node(tag,value){var out=document.createElement(tag);out.textContent=value;return out;}
+ function show(review, first){
+  if(!review||seen.has(review.id))return;seen.add(review.id);
+  var card=node("article","");card.className="hb-review";var meta=node("div",(labels[review.kind]||"Отзыв")+" · "+date.format(new Date(review.createdAt)));meta.className="hb-review-meta";
+  card.append(meta,node("h4",review.title),node("p",review.message));
+  if(first)list.prepend(card);else list.append(card);
+ }
+ async function load(){
+  var current=++requestNo;refresh.disabled=true;
+  try{var response=await fetch(endpoint,{cache:"no-store",credentials:"omit"});if(!response.ok)throw Error();
+   var result=await response.json();if(current!==requestNo)return;if(!Array.isArray(result.reviews))throw Error();
+   list.replaceChildren();seen.clear();if(result.reviews.length)result.reviews.forEach(function(r){show(r,false);});
+   else {var empty=node("p","Пока отзывов нет. Твой может стать первым.");empty.id="hb-feedback-empty";list.append(empty);}
+  }catch(e){if(current===requestNo&&!list.children.length)list.replaceChildren(node("p","Не удалось загрузить отзывы. Нажми «Обновить список»."));}
+  finally{if(current===requestNo)refresh.disabled=false;}
+ }
+ form.addEventListener("submit",async function(event){
+  event.preventDefault();if(submit.disabled)return;
+  var title=form.elements.namedItem("title").value.trim(),message=form.elements.namedItem("message").value.trim();
+  if([...title].length<3||[...message].length<10){status.textContent="Добавь заголовок и хотя бы 10 символов отзыва.";return;}
+  submit.disabled=true;status.textContent="Отправляю…";
+  try{var response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},credentials:"omit",body:JSON.stringify({kind:form.elements.namedItem("kind").value,title:title,message:message,website:form.elements.namedItem("website").value})});
+   var data=await response.json();if(!response.ok){var errors={duplicate:"Такой отзыв уже опубликован.",limit:"Слишком много сообщений. Попробуй немного позже.",links_or_email:"Удали ссылки и адреса почты перед отправкой.",invalid:"Проверь длину заголовка и сообщения."};status.textContent=errors[data.error]||"Не удалось отправить. Текст сохранён в форме.";return;}
+   if(!data.review)throw Error();var empty=document.getElementById("hb-feedback-empty");if(empty)empty.remove();
+   show(data.review,true);status.textContent="Отзыв опубликован ниже.";form.reset();load();
+  }catch(e){status.textContent="Не удалось отправить отзыв. Текст остался в форме, попробуй ещё раз.";}
+  finally{submit.disabled=false;}
  });
- form.addEventListener("input",function(event){if(typeof event.target.setCustomValidity==="function")event.target.setCustomValidity("");});
- form.hidden=false;
+ refresh.addEventListener("click",load);form.hidden=false;refresh.hidden=false;load();
 })();
 </script>
 </body>

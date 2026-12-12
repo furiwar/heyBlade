@@ -32,8 +32,31 @@
 @media(max-width:620px){.hb-release-v15-gallery{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style id="hb-guide-style">
-.hb-hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}.hb-guide-button.button{color:#f5eee4;background:#30243a;border-color:#bc9367}.hb-guide-button.button:hover{background:#46324e}.hb-guide{scroll-margin-top:5rem}.hb-guide-nav,.hb-guide-grid{display:grid;align-items:start;gap:.75rem}.hb-guide-nav{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 1.25rem}.hb-guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hb-guide details{color:#f5eee4;border:1px solid #665043;background:#201b26;border-radius:.45rem;min-width:0;margin:0;padding:0;overflow-wrap:anywhere}.hb-guide summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;cursor:pointer;min-height:3rem;padding:.45rem .85rem;font-weight:720;list-style:none}.hb-guide summary::-webkit-details-marker{display:none}.hb-guide summary::after{content:"";flex:none;width:.48rem;height:.48rem;border-inline-end:2px solid #e8bc83;border-block-end:2px solid #e8bc83;transform:rotate(45deg);margin-right:.15rem}.hb-guide details[open]>summary::after{transform:rotate(225deg)}.hb-guide details[open]>summary{border-bottom:1px solid #665043}.hb-guide summary:hover,.hb-guide summary:focus-visible{background:#382938}.hb-guide :is(a,summary):focus-visible{outline:2px solid #ffd69e;outline-offset:-3px}.hb-guide-body{padding:.75rem .85rem}.hb-guide-body p{margin:0 0 .65rem}.hb-guide-body p:last-child{margin-bottom:0}.hb-guide-body ul{list-style:none;padding:0;margin:0}.hb-guide-body a:not(.button){display:inline-flex;align-items:center;min-height:44px;color:#edbf86;text-decoration:underline;text-underline-offset:.2em}.hb-guide-body details+details{margin-top:.55rem}.hb-guide-body details{background:#291f2c}.hb-guide [id]{scroll-margin-top:5rem}.hb-guide-body .button{margin-top:.3rem}.hb-guide-title{font-size:clamp(1.05rem,3vw,1.3rem);margin:1rem 0 .65rem}
-@media (max-width:640px){.mast-inner nav{flex-wrap:wrap;gap:.35rem .7rem}.hb-guide-grid,.hb-guide-nav{grid-template-columns:minmax(0,1fr)}.hb-hero-actions>a{max-width:100%;text-align:center}}
+.hb-hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
+.hb-guide-button.button{color:#f5eee4;background:#30243a;border-color:#bc9367}.hb-guide-button.button:hover{background:#46324e}
+.mast .hb-site-nav{position:relative;display:flex;align-items:center;gap:clamp(.65rem,2.4vw,1.9rem)}
+.hb-site-menu{position:static}.hb-site-menu summary,.hb-guide summary{list-style:none;cursor:pointer}
+.hb-site-menu summary::-webkit-details-marker,.hb-guide summary::-webkit-details-marker{display:none}
+.hb-site-menu summary{display:flex;align-items:center;gap:.65rem;min-height:44px;padding:.3rem .85rem;border:1px solid #8a674e;border-radius:.45rem;background:#30243a;color:#f5eee4;font-weight:650;white-space:nowrap;box-sizing:border-box}
+.hb-site-menu summary:hover,.hb-site-menu[open] summary{background:#46324e}
+.hb-site-menu summary::after,.hb-guide summary::after{content:"";flex:none;width:.42rem;height:.42rem;border-inline-end:2px solid #e8bc83;border-block-end:2px solid #e8bc83;transform:rotate(45deg);margin-right:.12rem}
+.hb-site-menu[open]>summary::after,.hb-guide details[open]>summary::after{transform:rotate(225deg)}
+.hb-site-panel{position:absolute;inset-block-start:calc(100% + .4rem);inset-inline-end:0;z-index:5;box-sizing:border-box;width:min(34rem,calc(100vw - 2rem));display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.15rem .8rem;padding:.7rem;background:#241d2a;border:1px solid #8a674e;border-radius:.55rem;box-shadow:0 12px 30px #08070bb0}
+.hb-site-menu:not([open]) .hb-site-panel{display:none}.hb-site-panel ul{list-style:none;margin:0;padding:0;min-width:0}
+.hb-site-panel p{margin:0;padding:.3rem .65rem;color:#e2bb8e;text-transform:uppercase;letter-spacing:.07em;font-size:.73rem;font-weight:700}
+.mast .hb-site-panel a{display:flex;align-items:center;min-height:44px;box-sizing:border-box;padding:.35rem .65rem;color:#f5eee4;border-radius:.3rem;line-height:1.25}
+.mast .hb-site-panel a:hover{background:#46324e;color:#ffe0b0}
+.hb-site-menu :is(a,summary):focus-visible,.hb-guide :is(a,summary):focus-visible{outline:2px solid #ffd69e;outline-offset:-3px}
+.hb-guide{scroll-margin-top:1rem}.hb-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:.75rem}
+.hb-guide details{color:#f5eee4;border:1px solid #665043;background:#201b26;border-radius:.45rem;min-width:0;margin:0;padding:0;overflow-wrap:anywhere}
+.hb-guide summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3rem;padding:.45rem .85rem;font-weight:720}
+.hb-guide details[open]>summary{border-bottom:1px solid #665043}.hb-guide summary:hover,.hb-guide summary:focus-visible{background:#382938}
+.hb-guide-body{padding:.75rem .85rem}.hb-guide-body p{margin:0 0 .65rem}.hb-guide-body p:last-child{margin-bottom:0}
+.hb-guide-body a:not(.button){display:inline-flex;align-items:center;min-height:44px;color:#edbf86;text-decoration:underline;text-underline-offset:.2em}
+.hb-guide [id]{scroll-margin-top:1rem}.hb-guide-body .button{margin-top:.3rem}
+@media(max-width:900px){.hb-site-menu{position:static}.hb-site-panel{inset-inline-start:0;inset-inline-end:0;width:min(34rem,100%);min-width:min(100%,21rem)}}
+@media(max-width:720px){.mast .hb-site-nav{flex-wrap:wrap;gap:.25rem .75rem}.mast .hb-site-nav>a{display:flex;align-items:center;min-height:44px}.hb-hero-actions>a{max-width:100%;text-align:center}}
+@media(max-width:540px){.hb-guide-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -41,7 +64,26 @@
   <header class="mast">
     <div class="shell mast-inner">
       <a class="brand" href="#" aria-label="ХейБлейд, главная"><img src="art/mark.svg" alt="" width="34" height="34"><span>ХЕЙБЛЕЙД</span></a>
-      <nav aria-label="Разделы сайта"><a href="#guide">Путеводитель</a><a href="#world">Мир</a><a href="#combat">Бои</a><a href="#android">Android</a><a href="#feedback">Отзывы</a></nav>
+      <nav class="hb-site-nav" aria-label="Разделы сайта">
+        <details class="hb-site-menu" id="hb-top-menu">
+          <summary>Путеводитель</summary>
+          <div class="hb-site-panel">
+            <div><p>Об игре</p><ul>
+              <li><a href="#guide-start">Начало в Мареболе</a></li>
+              <li><a href="#guide-hunt">Следы кабана</a></li>
+              <li><a href="#guide-combat">Снаряжение и бой</a></li>
+              <li><a href="#guide-dungeons">Цитадель и Кузня</a></li>
+              <li><a href="#world">Карта мира</a></li>
+            </ul></div>
+            <div><p>Тестовая версия</p><ul>
+              <li><a href="#update">Что нового</a></li>
+              <li><a href="#android">Скачать на Android</a></li>
+              <li><a href="#feedback">Оставить отзыв</a></li>
+            </ul></div>
+          </div>
+        </details>
+        <a href="#world">Мир</a><a href="#combat">Бои</a><a href="#android">Android</a><a href="#feedback">Отзывы</a>
+      </nav>
     </div>
   </header>
   <main id="main">
@@ -58,28 +100,30 @@
       <div class="shell hero-foot"><span>Аркер Раж</span><span>Цитадель Элабора <b>·</b> концепт-арт</span></div>
     </section>
     <section class="section shell hb-guide" id="guide" aria-labelledby="guide-title">
-      <div class="section-title"><p class="eyebrow"><span></span> ПУТЕВОДИТЕЛЬ</p><h2 id="guide-title">Первые шаги в ХейБлейде</h2><p>Открой нужный раздел. Здесь можно узнать, с чего начинается игра, куда отправиться дальше и как установить тестовую сборку.</p></div>
-      <h3 class="hb-guide-title">Карта сайта</h3>
-      <div class="hb-guide-nav">
-        <details><summary>Об игре</summary><div class="hb-guide-body"><ul><li><a href="#guide-start">Маребол и первые задания</a></li><li><a href="#guide-combat">Бой и развитие Акселя</a></li><li><a href="#world">Карта мира и локации</a></li></ul></div></details>
-        <details><summary>Тестовая версия и поддержка</summary><div class="hb-guide-body"><ul><li><a href="#update">Что изменилось в сборках 15–18</a></li><li><a href="#android">Скачать игру на Android</a></li><li><a href="#feedback">Оставить отзыв</a></li></ul></div></details>
-      </div>
-      <h3 class="hb-guide-title">Справка по игре</h3>
+      <div class="section-title"><p class="eyebrow"><span></span> ПУТЕВОДИТЕЛЬ</p><h2 id="guide-title">Первые шаги в ХейБлейде</h2><p>Подсказки по первым заданиям, экипировке и подземельям.</p></div>
       <div class="hb-guide-grid">
-        <details id="guide-start"><summary>Начало в Мареболе</summary><div class="hb-guide-body">
-          <details><summary>Первое поручение отца</summary><div class="hb-guide-body"><p>Аксель начинает в родной деревне. Поговори с отцом и найди Эгги на лесной поляне: брату нужна помощь на охоте.</p></div></details>
-          <details><summary>Как найти кабана</summary><div class="hb-guide-body"><p>На поляне исследуй три следа. После охоты подбери мясо и шкуру, затем вернись к отцу. Карта мира откроется позже по сюжету.</p></div></details>
-        </div></details>
-        <details id="guide-combat"><summary>Бой, экипировка и подземелья</summary><div class="hb-guide-body">
-          <details><summary>Когда менять снаряжение</summary><div class="hb-guide-body"><p>На карте мира и между боями в Цитадели и Кузне можно открыть «Инвентарь» и «Персонаж»: сменить экипировку и распределить очки характеристик.</p></div></details>
-          <details><summary>Цитадель и Кузня</summary><div class="hb-guide-body"><p>По этажам ходят патрули. В пошаговом бою с отрядом ты сам выбираешь цель и действие. Чтобы получить звезду Цитадели, нужно победить все три патруля этажа.</p><a href="guides/grey-mane-forge/">Подробнее о Кузне и метеоритном оружии</a></div></details>
-        </div></details>
+        <details id="guide-start"><summary>Первое поручение в Мареболе</summary><div class="hb-guide-body"><p>Аксель начинает в родной деревне. Поговори с отцом и найди Эгги на лесной поляне: брату нужна помощь на охоте.</p></div></details>
+        <details id="guide-hunt"><summary>Как найти кабана</summary><div class="hb-guide-body"><p>На поляне исследуй три следа. После охоты подбери мясо и шкуру, затем вернись к отцу. Карта мира откроется позже по сюжету.</p></div></details>
+        <details id="guide-combat"><summary>Когда менять снаряжение</summary><div class="hb-guide-body"><p>На карте мира и между боями в Цитадели и Кузне можно открыть «Инвентарь» и «Персонаж»: сменить экипировку и распределить очки характеристик.</p></div></details>
+        <details id="guide-dungeons"><summary>Цитадель и Кузня</summary><div class="hb-guide-body"><p>По этажам ходят патрули. В пошаговом бою с отрядом ты сам выбираешь цель и действие. Чтобы получить звезду Цитадели, нужно победить все три патруля этажа.</p><a href="guides/grey-mane-forge/">Подробнее о Кузне и метеоритном оружии</a></div></details>
         <details><summary>Что доступно в тестовой версии</summary><div class="hb-guide-body"><p>В сборке 18 есть сюжетное начало в Мареболе, путешествие с видом сверху, Цитадель Элабора и Кузня Седой Гривы. Сайт знакомит с игрой, а сама игра запускается отдельным приложением на Android.</p><a class="button" href="#android">Перейти к загрузке</a></div></details>
         <details><summary>Как помочь с тестированием</summary><div class="hb-guide-body"><p>Если встретишь ошибку, напиши, в какой локации она произошла и что ты сделал перед этим. Для ошибок интерфейса полезно указать модель телефона.</p><a class="button" href="#feedback">Перейти к отзывам</a></div></details>
       </div>
     </section>
 <script id="hb-guide-links">
-(function(){function reveal(){var key=location.hash.slice(1);if(key!=="guide-start"&&key!=="guide-combat")return;var details=document.getElementById(key);if(details)details.open=true;}window.addEventListener("hashchange",reveal);reveal();})();
+(function(){
+  var menu=document.getElementById("hb-top-menu"), trigger=menu.querySelector("summary");
+  function reveal(hash){var item=document.getElementById(hash.slice(1));if(item&&item.matches(".hb-guide details"))item.open=true;return item;}
+  menu.addEventListener("click",function(e){
+    var link=e.target.closest('a[href^="#"]');if(!link||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var target=reveal(link.hash);menu.open=false;
+    if(target){var dest=target.querySelector("summary,h2,h1")||target;if(!dest.matches("summary"))dest.setAttribute("tabindex","-1");dest.focus({preventScroll:true});}
+  });
+  document.addEventListener("click",function(e){if(menu.open&&!menu.contains(e.target))menu.open=false;});
+  document.addEventListener("keydown",function(e){if(menu.open&&e.key==="Escape"){e.preventDefault();menu.open=false;trigger.focus();}});
+  window.addEventListener("hashchange",function(){reveal(location.hash);});
+  reveal(location.hash);
+})();
 </script>
     <section class="section shell" id="world">
       <div class="section-title"><p class="eyebrow"><span></span> МИР ЗЕНОН</p><h2>По ту сторону ворот</h2><p>Дороги Тереборы связывают деревни, подземелья и цитадель. Выбери цель на карте, а Аксель отправится туда. В дороге можно встретить разбойников.</p></div>

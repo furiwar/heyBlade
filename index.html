@@ -150,14 +150,14 @@
   document.addEventListener("keydown",function(e){if(menu.open&&e.key==="Escape"){e.preventDefault();menu.open=false;trigger.focus();}});
   window.addEventListener("hashchange",function(){reveal(location.hash);});
   reveal(location.hash);
-  var image=document.getElementById("scene-image");
-  if(image){
+  document.addEventListener("DOMContentLoaded",function(){
+    var image=document.getElementById("scene-image");if(!image)return;
     var seen=image.getAttribute("src");
     image.addEventListener("load",function(){
       var current=image.getAttribute("src");if(current===seen)return;seen=current;
       image.classList.remove("hb-new-scene");void image.offsetWidth;image.classList.add("hb-new-scene");
     });
-  }
+  });
 })();
 </script>
     <section class="section shell" id="world">

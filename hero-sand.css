@@ -1,0 +1,18 @@
+/* One-shot, decorative overlay. The semantic h1 is always in the document. */
+.hb-sand-video {
+  position: absolute;
+  display: block;
+  max-width: none;
+  z-index: 1;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+.hb-sand-video[data-playing] { opacity: 1; }
+.hero #title.hb-sand-mask,
+.hero #title.hb-sand-mask span { color: transparent; text-shadow: none; }
+@media (prefers-reduced-motion: reduce), (forced-colors: active), print {
+  .hb-sand-video { display: none; }
+  .hero #title.hb-sand-mask { color: var(--ink); }
+  .hero #title.hb-sand-mask span { color: var(--gold); }
+}
